@@ -113,6 +113,8 @@ Mehr Mitspieler heißt auch mehr Gegenwehr:
 
 <p align="center"><img src="docs/screenshots/klassen.png" alt="Alle 43 Klassen"></p>
 
+Bild-Prompts, um die Avatare mit einem KI-Bildgenerator neu zu zeichnen, stehen in [docs/avatar-prompts.md](docs/avatar-prompts.md).
+
 Sechs Klassen sind von Anfang an spielbar: **Junior Dev, Senior Dev, DevOps Engineer, QA-Tester, Praktikant** und **Frontend-Entwickler**. Die übrigen 37 schaltet ihr über Erfolge frei. Jede Klasse hat eigene Stärken, eine Startwaffe und einen Bonus für eine Waffenkategorie.
 
 <details>
