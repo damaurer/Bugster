@@ -6,7 +6,7 @@
 
 Ein Survivors-artiges Arena-Roguelite für den Browser, mit lokalem Multiplayer für bis zu vier Leute an einem Bildschirm.
 
-### [▶ Jetzt im Browser spielen](https://damaurer.github.io/bugster/)
+### [▶ Jetzt im Browser spielen](https://damaurer.github.io/Bugster/)
 
 ![Plattform](https://img.shields.io/badge/Plattform-Browser-2ea44f)
 ![Spieler](https://img.shields.io/badge/Spieler-1–4_lokal-58a6ff)
