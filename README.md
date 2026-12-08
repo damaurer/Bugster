@@ -173,9 +173,9 @@ Je **12 Waffen** in zehn Kategorien: **Debugging, Testing, Statische Analyse, De
 | Seltenheit | Schaden | Feuerrate |
 |---|:-:|:-:|
 | ⚪ Gewöhnlich | ×1 | ×1 |
-| 🔵 Selten | ×2,4 | +6 % |
-| 🟣 Episch | ×5,5 | +12 % |
-| 🟠 Legendär | ×12 | +20 % |
+| 🔵 Selten | ×2 | +6 % |
+| 🟣 Episch | ×3,6 | +12 % |
+| 🟠 Legendär | ×6,5 | +20 % |
 
 ### 🍅 Die Tomatenbazooka
 
@@ -234,6 +234,25 @@ python3 build.py   # setzt src/ zu index.html zusammen
 ```
 
 Danach `index.html` einfach im Browser öffnen. Der Fortschritt wird im `localStorage` des Browsers gespeichert.
+
+### Balancing-Tests
+
+```bash
+node tests/balance.js 5   # 5 Läufe pro Szenario, braucht Playwright und Chrome
+```
+
+Ein Bot spielt komplette Runden mit verschiedenen Klassen, solo und im Multiplayer. Er weicht Bugs aus, ist aber bewusst nicht perfekt: Er reagiert verzögert und ist ab und zu unaufmerksam. Zwischen den Sprints kauft er im Shop ein und wählt Level-ups. Gemessen werden unter anderem Schaden pro Sekunde, wie lange jeder Boss durchhält, Commits pro Sprint und in welchem Sprint der Bot scheitert. Das Skript prüft diese Zielwerte und endet mit Fehlercode, wenn eines verfehlt wird:
+
+| Ziel (Festanstellung) | |
+|---|---|
+| Scope Creep / Production Incident / The Deadline halten im Median mindestens | 15 s / 20 s / 30 s |
+| Kein Boss stirbt in unter | 5 s |
+| Der Praktikant kann beim Start höchstens | 1 Waffe kaufen |
+| Siegquote des Bots solo | zwischen 15 % und 60 % |
+| Sprint 5 / Sprint 10 erreicht in mindestens | 70 % / 50 % der Runden |
+| Praktikum | leichter als Festanstellung |
+
+Die Rohdaten jedes Laufs landen in `tests/last-results.json`.
 
 ---
 

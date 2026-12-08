@@ -163,7 +163,7 @@ h1.big{font-size:clamp(56px,11vw,104px);letter-spacing:-3px}
 {
 /* ================= DATEN ================= */
 const TAU=Math.PI*2;
-const RAR=[{n:'Gewöhnlich',c:'#8a91a8',p:12,dps:10,w:60,min:1},{n:'Selten',c:'#57c7ff',p:20,dps:14,w:28,min:2},{n:'Episch',c:'#c792ea',p:31,dps:19,w:11,min:5},{n:'Legendär',c:'#ffb86c',p:46,dps:26,w:4,min:9}];
+const RAR=[{n:'Gewöhnlich',c:'#8a91a8',p:14,dps:10,w:60,min:1},{n:'Selten',c:'#57c7ff',p:28,dps:14,w:28,min:2},{n:'Episch',c:'#c792ea',p:48,dps:19,w:11,min:5},{n:'Legendär',c:'#ffb86c',p:75,dps:26,w:4,min:9}];
 const WC={
  dbg:{n:'Debugging',col:'#7cc4ff',sh:0},test:{n:'Testing',col:'#5af78e',sh:1},lint:{n:'Statische Analyse',col:'#f3f99d',sh:2},
  ops:{n:'DevOps',col:'#ff9f43',sh:3},ref:{n:'Refactoring',col:'#ff6ac1',sh:4},git:{n:'Git',col:'#c792ea',sh:2},
@@ -303,7 +303,7 @@ function wdesc(d){const o=d.o,k=d.k,p=[];
  p.push({rocket:'Tomaten-Rakete mit riesigem Flächenschaden',shot:o.jit>2?`${o.n||1} ungezielte Geschosse`:(o.n>1?`${o.n} Geschosse`:'Einzelschuss'),nova:`Ring aus ${o.n} Geschossen`,aura:'Schaden im Umkreis',beam:o.n>1?`${o.n} Strahlen, durchdringen alles`:'Strahl, durchdringt alles',lob:'Wurf mit Flächenschaden',orbit:`${o.n} Objekte kreisen um dich`,mine:'legt Minen aus',chain:`Kettenblitz über ${o.n} Ziele`,boom:'Bumerang, kommt zurück',revert:o.n>1?`schickt ${o.n} Bugs zum Spawn zurück`:'schickt Bugs zum Spawn zurück',zone:'erzeugt eine Schadenszone'}[k]);
  if(o.pierce)p.push(`durchdringt ${o.pierce}`);if(o.bounce)p.push(`prallt ${o.bounce}× ab`);if(o.home)p.push('zielsuchend');if(o.burn)p.push('verbrennt');if(o.slow)p.push('verlangsamt');if(o.knock)p.push('stößt zurück');if(o.crit)p.push(`+${Math.round(o.crit*100)} % Krit`);if(o.rnd)p.push('zufälliger Schaden');if(o.fib)p.push('Schaden nach Fibonacci');if(o.zone)p.push('hinterlässt Pfütze');if(o.self)p.push('trifft manchmal dich');
  return p.join(' · ');}
-const TM=[1,2.4,5.5,12],TC=[1,.94,.88,.8];
+const TM=[1,2,3.6,6.5],TC=[1,.94,.88,.8];
 
 const ITM=[
  {id:'kb',n:'Mechanische Tastatur',d:'+15 % Koffein, aber Bugs +6 % schneller, weil es so laut ist.',m:'feat: clicky Switches',p:14,mod:{atk:15,esp:6}},
@@ -344,9 +344,9 @@ const EN={
  heisen:{n:'Heisenbug',d:'wird unsichtbar, sobald du ihn anvisierst',hp:16,spd:85,dmg:5,r:11,col:'#9aedfe',v:2,w:7,wt:2}
 };
 const BOSS={
- scope:{n:'Scope Creep',hp:2600,spd:42,dmg:12,r:30,col:'#ff5f56',v:40},
- incident:{n:'Production Incident',hp:6500,spd:55,dmg:15,r:32,col:'#ff9f43',v:60},
- deadline:{n:'The Deadline',hp:16000,spd:62,dmg:20,r:42,col:'#ff2a4d',v:0}
+ scope:{n:'Scope Creep',hp:9000,spd:42,dmg:12,r:30,col:'#ff5f56',v:40},
+ incident:{n:'Production Incident',hp:30000,spd:55,dmg:15,r:32,col:'#ff9f43',v:60},
+ deadline:{n:'The Deadline',hp:55000,spd:62,dmg:20,r:42,col:'#ff2a4d',v:0}
 };
 const DIFF=[
  {n:'Praktikum',d:'Entspannt: Bugs haben weniger Motivation, treffen schwächer und kommen seltener.',hp:.6,dmg:.5,spd:.9,cnt:.75,c:1.15,col:'#5af78e'},
@@ -365,7 +365,7 @@ const ROLES=[
  {id:'senior',n:'Senior Dev',cat:0,free:1,d:'Stark, aber teuer im Shop (Gehaltsverhandlung).',w:'git blame',mod:{dmg:25,armor:2,price:25},aff:['git',15],L:{s:2,h:'short',hc:'#b9bcc4',t:'flannel',tc:'#9b2f2f',pc:'#3a3226',a:['glasses','beard'],i:'mug'}},
  {id:'devops',n:'DevOps Engineer',cat:1,free:1,d:'Starke Flächenangriffe. Automatisierungs-Items wirken doppelt.',w:'Linter',mod:{aoe:40},auto2:1,aff:['ops',20],L:{s:3,h:'beanie',hc:'#ff9f43',t:'tee',tc:'#262a33',pc:'#1f2a44',a:['headset'],i:'wrench'}},
  {id:'qa',n:'QA-Tester',cat:3,free:1,d:'Sieht Heisenbugs immer, macht aber weniger Schaden.',w:'Unit-Tests',mod:{crit:10,dmg:-15},see:1,aff:['test',20],L:{s:0,h:'bun',hc:'#9b6bd6',t:'coat',tc:'#e9edf2',pc:'#4a3a6a',a:['glasses'],i:'magnifier'}},
- {id:'intern',n:'Praktikant',cat:5,free:1,d:'Startet mit nichts, dafür ist alles im Shop billiger.',w:null,cash:30,mod:{price:-30},L:{s:0,h:'curly',hc:'#7a4a2a',t:'tee',tc:'#ffd23f',pc:'#5b6b8a',a:['lanyard','phones','backpack'],i:'none'}},
+ {id:'intern',n:'Praktikant',cat:5,free:1,d:'Startet mit nichts, dafür ist alles im Shop billiger.',w:null,cash:20,mod:{price:-25},L:{s:0,h:'curly',hc:'#7a4a2a',t:'tee',tc:'#ffd23f',pc:'#5b6b8a',a:['lanyard','phones','backpack'],i:'none'}},
  {id:'frontend',n:'Frontend-Entwickler',cat:0,free:1,d:'Schnell und flink, aber etwas fragil.',w:'console.log',mod:{speed:10,atk:10,hp:-2},aff:['dbg',10],L:{s:2,h:'side',hc:'#ff6ac1',t:'hoodie',tc:'#57c7ff',pc:'#22293a',a:['earring'],i:'tablet'}},
  {id:'backend',n:'Backend-Entwickler',cat:0,d:'Robust wie eine gut indizierte Datenbank.',w:'Type-Checker',mod:{hp:8,armor:1,speed:-5},aff:['lint',15],L:{s:3,h:'short',hc:'#1b1b1b',t:'hoodie',tc:'#3c4a5e',pc:'#1d2230',a:['phones'],i:'laptop'},u:[r=>r.wave>=3,'Erreiche Sprint 3']},
  {id:'fullstack',n:'Fullstack-Entwickler',cat:0,d:'Kann alles ein bisschen.',w:'Extract Method',mod:{dmg:6,atk:6,hp:3,speed:4},aff:['ref',10],L:{s:1,h:'pony',hc:'#c47a2c',t:'shirt',tc:'#5af78e',pc:'#2a3550',a:['glasses'],i:'laptop'},u:[r=>r.wave>=5,'Erreiche Sprint 5']},
@@ -644,8 +644,8 @@ function calc(p){
  s.hp+=run.lvl-1;s.slots=Math.max(1,s.slots);p.s=s;
 }
 const maxHp=p=>Math.max(1,Math.round(p.s.hp));
-const need=()=>Math.round((4+run.lvl*4+run.lvl*run.lvl*.6)*(1+.35*(run.np-1)));
-const price=(p,b)=>Math.max(1,Math.round(b*(1+.15*Math.max(0,run.wave-1))*(1+p.s.price/100)));
+const need=()=>Math.round((4+run.lvl*4+run.lvl*run.lvl*.75)*(1+.35*(run.np-1)));
+const price=(p,b)=>Math.max(1,Math.round(b*(1+.12*Math.max(0,run.wave-1)+.012*Math.max(0,run.wave-1)**2)*(1+p.s.price/100)));
 const atkM=p=>Math.max(.25,1+p.s.atk/100),rngM=p=>Math.max(.3,1+p.s.range/100);
 const alive=()=>PL.filter(p=>!p.down);
 function setB(p,c){let n=0;for(const w of p.weapons)if(WD[w.id].c===c)n++;return 1+.08*Math.max(0,n-1)}
@@ -666,8 +666,8 @@ function explode(b){const x=b.exp;for(const e of E)if(!e.dead&&hyp(e.x-b.x,e.y-b
 
 function mkE(type,x,y,o={}){
  const d=EN[type]||BOSS[type],w=Math.max(1,run.wave),boss=!!BOSS[type];
- const hm=(boss?1:(1+.32*(w-1)+.02*(w-1)**2))*NPS.hp[run.np-1],dm=(1+.07*(w-1))*NPS.dmg[run.np-1];
- const df=run.df||DIFF[1];const e={type,n:d.n,x,y,sx:x,sy:y,r:d.r*(o.half?.72:1),hp:d.hp*hm*df.hp*(o.half?.45:1),spd:d.spd*df.spd*(.9+R()*.2),dmg:d.dmg*dm*df.dmg,col:d.col,v:Math.max(1,Math.round((o.half?1:d.v+(boss?0:Math.floor(w/8)))*df.c)),boss,t:R()*9,fl:0,slow:0,bt:0,bd:0,a:0,ph:1+R(),jit:0,cd:2,cd2:3,tele:0,dash:0,half:o.half,hid:false,tr:[],drip:0};
+ const hm=(boss?1:(1+.22*(w-1)+.062*(w-1)**2))*NPS.hp[run.np-1],dm=(1+.07*(w-1)+.0035*(w-1)**2)*NPS.dmg[run.np-1];
+ const df=run.df||DIFF[1];const e={type,n:d.n,x,y,sx:x,sy:y,r:d.r*(o.half?.72:1),hp:d.hp*hm*df.hp*(o.half?.45:1),spd:d.spd*df.spd*(.9+R()*.2),dmg:d.dmg*dm*df.dmg,col:d.col,v:Math.max(1,Math.round((o.half?1:d.v+(boss?0:Math.floor(w/12)))*df.c)),boss,t:R()*9,fl:0,slow:0,bt:0,bd:0,a:0,ph:1+R(),jit:0,cd:2,cd2:3,tele:0,dash:0,half:o.half,hid:false,tr:[],drip:0};
  e.max=e.hp;E.push(e);return e;
 }
 function hurtE(e,base,o,p){
@@ -750,7 +750,7 @@ function spawnTick(dt){
  run.spawnT=Math.max(.3,1.0-w*.04)*(boss?1.6:1)*(W*H<450000?1.15:1);
  if(E.length>230)return;
  const pool=Object.keys(EN).filter(k=>EN[k].w<=w),tot=pool.reduce((s,k)=>s+EN[k].wt,0);
- const cnt=Math.round((1+Math.floor(w/4)+(R()<.3?1:0))*NPS.cnt[run.np-1]*(run.df?run.df.cnt:1));
+ const nb=1+(w-1)/4,cnt=Math.round((Math.floor(nb)+(R()<nb%1?1:0)+(R()<.3?1:0))*NPS.cnt[run.np-1]*(run.df?run.df.cnt:1));
  for(let i=0;i<cnt;i++){
   let r=R()*tot,type=pool[0];for(const k of pool){r-=EN[k].wt;if(r<=0){type=k;break}}
   let x,y,tries=0;do{x=GUT+30+R()*(W-GUT-60);y=30+R()*(H-60)}while(PL.some(p=>!p.down&&hyp(x-p.x,y-p.y)<220)&&++tries<25);
@@ -1206,7 +1206,8 @@ function gen(p,i){
 }
 function offerInfo(p,o){
  if(o.k==='w'){const d=WD[o.id],pr=price(p,RAR[o.tier].p*(1+.25*d.r)),same=cntSame(p,o.id,o.tier),mg=same===2&&o.tier<3,free=p.weapons.length<p.s.slots;
-  let ok=run.commits>=pr&&!o.sold&&(free||mg),note=mg?`Mit deinen 2 Exemplaren → ${RAR[o.tier+1].n}`:same?`Du hast ${same}× davon (3 = Zusammenführen)`:'';if(!free&&!mg)note='Keine freien Waffenslots';return{d,pr,ok,note,isW:1}}
+  let ok=run.commits>=pr&&!o.sold&&(free||mg),note=mg?`Mit deinen 2 Exemplaren → ${RAR[o.tier+1].n}`:same?`Du hast ${same}× davon (3 = Zusammenführen)`:'';if(!free&&!mg)note='Keine freien Waffenslots';
+  if(run.wave===0&&p.role.id==='intern'&&p.weapons.length>=1){ok=false;note='Praktikanten bekommen erst mal nur ein Tool'}return{d,pr,ok,note,isW:1}}
  const d=IB[o.id],pr=price(p,d.p);let ok=run.commits>=pr&&!o.sold,note='';if(d.max&&p.items.filter(x=>x.id===d.id).length>=d.max){ok=false;note='Maximum erreicht'}return{d,pr,ok,note,isW:0};
 }
 function showShop(){

@@ -119,7 +119,8 @@ function gen(p,i){
 }
 function offerInfo(p,o){
  if(o.k==='w'){const d=WD[o.id],pr=price(p,RAR[o.tier].p*(1+.25*d.r)),same=cntSame(p,o.id,o.tier),mg=same===2&&o.tier<3,free=p.weapons.length<p.s.slots;
-  let ok=run.commits>=pr&&!o.sold&&(free||mg),note=mg?`Mit deinen 2 Exemplaren → ${RAR[o.tier+1].n}`:same?`Du hast ${same}× davon (3 = Zusammenführen)`:'';if(!free&&!mg)note='Keine freien Waffenslots';return{d,pr,ok,note,isW:1}}
+  let ok=run.commits>=pr&&!o.sold&&(free||mg),note=mg?`Mit deinen 2 Exemplaren → ${RAR[o.tier+1].n}`:same?`Du hast ${same}× davon (3 = Zusammenführen)`:'';if(!free&&!mg)note='Keine freien Waffenslots';
+  if(run.wave===0&&p.role.id==='intern'&&p.weapons.length>=1){ok=false;note='Praktikanten bekommen erst mal nur ein Tool'}return{d,pr,ok,note,isW:1}}
  const d=IB[o.id],pr=price(p,d.p);let ok=run.commits>=pr&&!o.sold,note='';if(d.max&&p.items.filter(x=>x.id===d.id).length>=d.max){ok=false;note='Maximum erreicht'}return{d,pr,ok,note,isW:0};
 }
 function showShop(){

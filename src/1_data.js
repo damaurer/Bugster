@@ -1,6 +1,6 @@
 /* ================= DATEN ================= */
 const TAU=Math.PI*2;
-const RAR=[{n:'Gewöhnlich',c:'#8a91a8',p:12,dps:10,w:60,min:1},{n:'Selten',c:'#57c7ff',p:20,dps:14,w:28,min:2},{n:'Episch',c:'#c792ea',p:31,dps:19,w:11,min:5},{n:'Legendär',c:'#ffb86c',p:46,dps:26,w:4,min:9}];
+const RAR=[{n:'Gewöhnlich',c:'#8a91a8',p:14,dps:10,w:60,min:1},{n:'Selten',c:'#57c7ff',p:28,dps:14,w:28,min:2},{n:'Episch',c:'#c792ea',p:48,dps:19,w:11,min:5},{n:'Legendär',c:'#ffb86c',p:75,dps:26,w:4,min:9}];
 const WC={
  dbg:{n:'Debugging',col:'#7cc4ff',sh:0},test:{n:'Testing',col:'#5af78e',sh:1},lint:{n:'Statische Analyse',col:'#f3f99d',sh:2},
  ops:{n:'DevOps',col:'#ff9f43',sh:3},ref:{n:'Refactoring',col:'#ff6ac1',sh:4},git:{n:'Git',col:'#c792ea',sh:2},
@@ -140,7 +140,7 @@ function wdesc(d){const o=d.o,k=d.k,p=[];
  p.push({rocket:'Tomaten-Rakete mit riesigem Flächenschaden',shot:o.jit>2?`${o.n||1} ungezielte Geschosse`:(o.n>1?`${o.n} Geschosse`:'Einzelschuss'),nova:`Ring aus ${o.n} Geschossen`,aura:'Schaden im Umkreis',beam:o.n>1?`${o.n} Strahlen, durchdringen alles`:'Strahl, durchdringt alles',lob:'Wurf mit Flächenschaden',orbit:`${o.n} Objekte kreisen um dich`,mine:'legt Minen aus',chain:`Kettenblitz über ${o.n} Ziele`,boom:'Bumerang, kommt zurück',revert:o.n>1?`schickt ${o.n} Bugs zum Spawn zurück`:'schickt Bugs zum Spawn zurück',zone:'erzeugt eine Schadenszone'}[k]);
  if(o.pierce)p.push(`durchdringt ${o.pierce}`);if(o.bounce)p.push(`prallt ${o.bounce}× ab`);if(o.home)p.push('zielsuchend');if(o.burn)p.push('verbrennt');if(o.slow)p.push('verlangsamt');if(o.knock)p.push('stößt zurück');if(o.crit)p.push(`+${Math.round(o.crit*100)} % Krit`);if(o.rnd)p.push('zufälliger Schaden');if(o.fib)p.push('Schaden nach Fibonacci');if(o.zone)p.push('hinterlässt Pfütze');if(o.self)p.push('trifft manchmal dich');
  return p.join(' · ');}
-const TM=[1,2.4,5.5,12],TC=[1,.94,.88,.8];
+const TM=[1,2,3.6,6.5],TC=[1,.94,.88,.8];
 
 const ITM=[
  {id:'kb',n:'Mechanische Tastatur',d:'+15 % Koffein, aber Bugs +6 % schneller, weil es so laut ist.',m:'feat: clicky Switches',p:14,mod:{atk:15,esp:6}},
@@ -181,9 +181,9 @@ const EN={
  heisen:{n:'Heisenbug',d:'wird unsichtbar, sobald du ihn anvisierst',hp:16,spd:85,dmg:5,r:11,col:'#9aedfe',v:2,w:7,wt:2}
 };
 const BOSS={
- scope:{n:'Scope Creep',hp:2600,spd:42,dmg:12,r:30,col:'#ff5f56',v:40},
- incident:{n:'Production Incident',hp:6500,spd:55,dmg:15,r:32,col:'#ff9f43',v:60},
- deadline:{n:'The Deadline',hp:16000,spd:62,dmg:20,r:42,col:'#ff2a4d',v:0}
+ scope:{n:'Scope Creep',hp:9000,spd:42,dmg:12,r:30,col:'#ff5f56',v:40},
+ incident:{n:'Production Incident',hp:30000,spd:55,dmg:15,r:32,col:'#ff9f43',v:60},
+ deadline:{n:'The Deadline',hp:55000,spd:62,dmg:20,r:42,col:'#ff2a4d',v:0}
 };
 const DIFF=[
  {n:'Praktikum',d:'Entspannt: Bugs haben weniger Motivation, treffen schwächer und kommen seltener.',hp:.6,dmg:.5,spd:.9,cnt:.75,c:1.15,col:'#5af78e'},
@@ -202,7 +202,7 @@ const ROLES=[
  {id:'senior',n:'Senior Dev',cat:0,free:1,d:'Stark, aber teuer im Shop (Gehaltsverhandlung).',w:'git blame',mod:{dmg:25,armor:2,price:25},aff:['git',15],L:{s:2,h:'short',hc:'#b9bcc4',t:'flannel',tc:'#9b2f2f',pc:'#3a3226',a:['glasses','beard'],i:'mug'}},
  {id:'devops',n:'DevOps Engineer',cat:1,free:1,d:'Starke Flächenangriffe. Automatisierungs-Items wirken doppelt.',w:'Linter',mod:{aoe:40},auto2:1,aff:['ops',20],L:{s:3,h:'beanie',hc:'#ff9f43',t:'tee',tc:'#262a33',pc:'#1f2a44',a:['headset'],i:'wrench'}},
  {id:'qa',n:'QA-Tester',cat:3,free:1,d:'Sieht Heisenbugs immer, macht aber weniger Schaden.',w:'Unit-Tests',mod:{crit:10,dmg:-15},see:1,aff:['test',20],L:{s:0,h:'bun',hc:'#9b6bd6',t:'coat',tc:'#e9edf2',pc:'#4a3a6a',a:['glasses'],i:'magnifier'}},
- {id:'intern',n:'Praktikant',cat:5,free:1,d:'Startet mit nichts, dafür ist alles im Shop billiger.',w:null,cash:30,mod:{price:-30},L:{s:0,h:'curly',hc:'#7a4a2a',t:'tee',tc:'#ffd23f',pc:'#5b6b8a',a:['lanyard','phones','backpack'],i:'none'}},
+ {id:'intern',n:'Praktikant',cat:5,free:1,d:'Startet mit nichts, dafür ist alles im Shop billiger.',w:null,cash:20,mod:{price:-25},L:{s:0,h:'curly',hc:'#7a4a2a',t:'tee',tc:'#ffd23f',pc:'#5b6b8a',a:['lanyard','phones','backpack'],i:'none'}},
  {id:'frontend',n:'Frontend-Entwickler',cat:0,free:1,d:'Schnell und flink, aber etwas fragil.',w:'console.log',mod:{speed:10,atk:10,hp:-2},aff:['dbg',10],L:{s:2,h:'side',hc:'#ff6ac1',t:'hoodie',tc:'#57c7ff',pc:'#22293a',a:['earring'],i:'tablet'}},
  {id:'backend',n:'Backend-Entwickler',cat:0,d:'Robust wie eine gut indizierte Datenbank.',w:'Type-Checker',mod:{hp:8,armor:1,speed:-5},aff:['lint',15],L:{s:3,h:'short',hc:'#1b1b1b',t:'hoodie',tc:'#3c4a5e',pc:'#1d2230',a:['phones'],i:'laptop'},u:[r=>r.wave>=3,'Erreiche Sprint 3']},
  {id:'fullstack',n:'Fullstack-Entwickler',cat:0,d:'Kann alles ein bisschen.',w:'Extract Method',mod:{dmg:6,atk:6,hp:3,speed:4},aff:['ref',10],L:{s:1,h:'pony',hc:'#c47a2c',t:'shirt',tc:'#5af78e',pc:'#2a3550',a:['glasses'],i:'laptop'},u:[r=>r.wave>=5,'Erreiche Sprint 5']},

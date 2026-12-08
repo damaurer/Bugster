@@ -36,8 +36,8 @@ function calc(p){
  s.hp+=run.lvl-1;s.slots=Math.max(1,s.slots);p.s=s;
 }
 const maxHp=p=>Math.max(1,Math.round(p.s.hp));
-const need=()=>Math.round((4+run.lvl*4+run.lvl*run.lvl*.6)*(1+.35*(run.np-1)));
-const price=(p,b)=>Math.max(1,Math.round(b*(1+.15*Math.max(0,run.wave-1))*(1+p.s.price/100)));
+const need=()=>Math.round((4+run.lvl*4+run.lvl*run.lvl*.75)*(1+.35*(run.np-1)));
+const price=(p,b)=>Math.max(1,Math.round(b*(1+.12*Math.max(0,run.wave-1)+.012*Math.max(0,run.wave-1)**2)*(1+p.s.price/100)));
 const atkM=p=>Math.max(.25,1+p.s.atk/100),rngM=p=>Math.max(.3,1+p.s.range/100);
 const alive=()=>PL.filter(p=>!p.down);
 function setB(p,c){let n=0;for(const w of p.weapons)if(WD[w.id].c===c)n++;return 1+.08*Math.max(0,n-1)}
@@ -58,8 +58,8 @@ function explode(b){const x=b.exp;for(const e of E)if(!e.dead&&hyp(e.x-b.x,e.y-b
 
 function mkE(type,x,y,o={}){
  const d=EN[type]||BOSS[type],w=Math.max(1,run.wave),boss=!!BOSS[type];
- const hm=(boss?1:(1+.32*(w-1)+.02*(w-1)**2))*NPS.hp[run.np-1],dm=(1+.07*(w-1))*NPS.dmg[run.np-1];
- const df=run.df||DIFF[1];const e={type,n:d.n,x,y,sx:x,sy:y,r:d.r*(o.half?.72:1),hp:d.hp*hm*df.hp*(o.half?.45:1),spd:d.spd*df.spd*(.9+R()*.2),dmg:d.dmg*dm*df.dmg,col:d.col,v:Math.max(1,Math.round((o.half?1:d.v+(boss?0:Math.floor(w/8)))*df.c)),boss,t:R()*9,fl:0,slow:0,bt:0,bd:0,a:0,ph:1+R(),jit:0,cd:2,cd2:3,tele:0,dash:0,half:o.half,hid:false,tr:[],drip:0};
+ const hm=(boss?1:(1+.22*(w-1)+.062*(w-1)**2))*NPS.hp[run.np-1],dm=(1+.07*(w-1)+.0035*(w-1)**2)*NPS.dmg[run.np-1];
+ const df=run.df||DIFF[1];const e={type,n:d.n,x,y,sx:x,sy:y,r:d.r*(o.half?.72:1),hp:d.hp*hm*df.hp*(o.half?.45:1),spd:d.spd*df.spd*(.9+R()*.2),dmg:d.dmg*dm*df.dmg,col:d.col,v:Math.max(1,Math.round((o.half?1:d.v+(boss?0:Math.floor(w/12)))*df.c)),boss,t:R()*9,fl:0,slow:0,bt:0,bd:0,a:0,ph:1+R(),jit:0,cd:2,cd2:3,tele:0,dash:0,half:o.half,hid:false,tr:[],drip:0};
  e.max=e.hp;E.push(e);return e;
 }
 function hurtE(e,base,o,p){
@@ -142,7 +142,7 @@ function spawnTick(dt){
  run.spawnT=Math.max(.3,1.0-w*.04)*(boss?1.6:1)*(W*H<450000?1.15:1);
  if(E.length>230)return;
  const pool=Object.keys(EN).filter(k=>EN[k].w<=w),tot=pool.reduce((s,k)=>s+EN[k].wt,0);
- const cnt=Math.round((1+Math.floor(w/4)+(R()<.3?1:0))*NPS.cnt[run.np-1]*(run.df?run.df.cnt:1));
+ const nb=1+(w-1)/4,cnt=Math.round((Math.floor(nb)+(R()<nb%1?1:0)+(R()<.3?1:0))*NPS.cnt[run.np-1]*(run.df?run.df.cnt:1));
  for(let i=0;i<cnt;i++){
   let r=R()*tot,type=pool[0];for(const k of pool){r-=EN[k].wt;if(r<=0){type=k;break}}
   let x,y,tries=0;do{x=GUT+30+R()*(W-GUT-60);y=30+R()*(H-60)}while(PL.some(p=>!p.down&&hyp(x-p.x,y-p.y)<220)&&++tries<25);
