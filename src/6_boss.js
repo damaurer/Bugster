@@ -101,7 +101,7 @@ function bossOn(){
   const t=$('#bkt');if(t)t.innerHTML=bkLine(L.slice(0,boss.ch))+'<span class="bk-car"></span>';const ps=$('#bkpos');if(ps)ps.textContent=`Zeile ${boss.ins+1}, Spalte ${boss.ch+1}`},RM.matches?400:140);
 }
 function bossOff(){if(!boss)return;clearInterval(boss.timer);boss.el.remove();document.title=boss.title;boss=null;for(const k in K)K[k]=0}
-addEventListener('keydown',e=>{if(e.code==='KeyB'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){boss?bossOff():bossOn();e.preventDefault();e.stopImmediatePropagation()}else if(boss){if(e.code==='Escape')bossOff();e.stopImmediatePropagation();e.preventDefault()}},true);
+addEventListener('keydown',e=>{if(e.code==='KeyB'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){if(!e.repeat)boss?bossOff():bossOn();e.preventDefault();e.stopImmediatePropagation()}else if(boss){if(e.code==='Escape')bossOff();e.stopImmediatePropagation();e.preventDefault()}},true);
 $('#bkbtn').addEventListener('click',bossOn);
 let bkPad=[];setInterval(()=>{let gp=[];try{gp=navigator.getGamepads?[...navigator.getGamepads()]:[]}catch(_){}gp.forEach((p,i)=>{const s=!!(p&&p.buttons[8]&&p.buttons[8].pressed);if(s&&!bkPad[i])boss?bossOff():bossOn();bkPad[i]=s})},100);
 document.addEventListener('dblclick',e=>{if(boss&&e.target.closest('#bk'))bossOff()});
