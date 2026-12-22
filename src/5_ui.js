@@ -1,7 +1,7 @@
 /* ================= MENÜS ================= */
 const CTRL={all:'Alle Eingaben',kb1:'WASD',kb2:'Pfeiltasten',pad0:'Gamepad 1',pad1:'Gamepad 2',pad2:'Gamepad 3',pad3:'Gamepad 4',touch:'Touch'};
 const CTRLS=['kb1','kb2','pad0','pad1','pad2','pad3','touch'];
-const SEL={diff:S.diff??1,np:1,act:0,cat:-1,view:'junior',slots:[{role:'junior',ctrl:'all'},{role:'frontend',ctrl:'kb2'},{role:'qa',ctrl:'pad0'},{role:'devops',ctrl:'pad1'}]};
+const SEL={diff:S.diff??1,np:1,act:0,cat:-1,view:'junior',slots:[{role:'junior',ctrl:'kb1'},{role:'frontend',ctrl:'kb2'},{role:'qa',ctrl:'pad0'},{role:'devops',ctrl:'pad1'}]};
 const CAT={c:'all',r:-1,back:null};let BACK='menu';let SHA=0,LVP=null,screen='sel';
 const sgn=v=>v>0?'+'+v:String(v);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -87,7 +87,7 @@ function mkPlayer(i,slot){
 }
 function newRun(){
  PL=SEL.slots.slice(0,SEL.np).map((s,i)=>mkPlayer(i,s));
- run={di:SEL.diff,df:DIFF[SEL.diff],np:PL.length,wave:0,timer:0,commits:0,xp:0,lvl:1,kills:0,dealt:0,dealtS:0,dealtW:0,t:0,wt:0,state:'between',toasts:[],winT:0,newU:[],spawnT:1};
+ run={di:SEL.diff,df:DIFF[SEL.diff],np:PL.length,wave:0,timer:0,commits:0,xp:0,lvl:1,kills:0,dealt:0,dealtS:0,dealtW:0,t:0,wt:0,state:'between',toasts:[],winT:0,newU:[],shU:0,spawnT:1};
  TR=blankTR();TR.np=run.np;TR.has=id=>PL.some(p=>p.role.id===id);
  for(const p of PL){calc(p);p.hp=maxHp(p);run.commits+=p.role.cash||0;if(p.role.w){const d=WD[WN[p.role.w]];addWeapon(p,d.id,d.r)}}
  S.runs++;save();checkUnlocks();
@@ -138,7 +138,7 @@ function showShop(){
  const tabs=run.np>1?`<div class="ptabs">${PL.map((q,i)=>`<button type="button" class="ptab ${i===SHA?'on':''}" data-act="ptab" data-i="${i}" style="--pc:${PCOL[i]}"><img src="${avURL(q.role.id)}" alt=""><span><b>P${i+1}</b> ${esc(q.role.n)}</span></button>`).join('')}</div>`:'';
  const sell=w=>Math.max(1,Math.round(price(p,RAR[w.tier].p*(1+.25*WD[w.id].r))*.4));
  show(`<div class="panel wide"><div class="top"><div><h2>Sprint Review</h2><span class="mut">${run.wave?`Sprint ${run.wave} überlebt.`:'Onboarding.'} Als Nächstes: Sprint ${nw}/20${intro?` · neu: ${intro.n}`:''}${bossN?` · Boss: ${bossN}`:''}</span></div><span class="cash">◆ ${run.commits} Commits</span></div>
- ${tabs}${p.note?`<p class="note">${esc(p.note)}</p>`:''}
+ ${tabs}${run.newU.length>run.shU?`<div class="lockbox ok"><b>Neu freigeschaltet:</b> ${run.newU.slice(run.shU).map(esc).join(', ')}</div>`:''}${p.note?`<p class="note">${esc(p.note)}</p>`:''}
  <div class="grid offers">${cards}</div>
  <div class="row"><button type="button" class="btn gh" data-act="reroll" ${run.commits>=p.rr?'':'disabled'}>Neu würfeln ◆ ${p.rr}</button><button type="button" class="btn gh" data-act="cata">Katalog</button><span class="sp"></span><button type="button" class="btn" data-act="next">Sprint ${nw} starten</button></div>
  <div class="cols"><div><h3>Waffen (${p.weapons.length}/${s.slots}) · zum Verkaufen antippen</h3><div class="inv">${p.weapons.map((w,i)=>`<button type="button" class="invw" data-act="sell" data-i="${i}" style="--rc:${RAR[w.tier].c}" title="Verkaufen für ◆ ${sell(w)}">${wImg(w.id,w.tier,40)}<span>${esc(WD[w.id].n)}<br><small style="color:${RAR[w.tier].c}">${RAR[w.tier].n}</small> <small>· ◆ ${sell(w)}</small></span></button>`).join('')||'<span class="mut">keine Waffe. Kauf eine!</span>'}</div>
@@ -203,7 +203,7 @@ ov.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||
   case 'cr':CAT.r=i;showCat();break;
   case 'back':if(screen==='cat'&&CAT.back==='shop')showShop();else if(BACK==='menu')showMenu();else showSel();break;
   case 'unlockall':ROLES.forEach(r=>{if(r.u&&!S.u.includes(r.id))S.u.push(r.id)});save();showAch();break;
-  case 'reset':S.u=[];S.kills=0;S.kt={};S.dmg=0;S.runs=0;S.deaths=0;S.rerolls=0;S.wins=[];S.diedTo=[];S.best=0;save();SEL.slots.forEach((s,k)=>{if(!unlocked(s.role))s.role=['junior','frontend','qa','devops'][k]});showAch();break;
+  case 'reset':S.u=[];S.kills=0;S.kt={};S.dmg=0;S.runs=0;S.deaths=0;S.rerolls=0;S.wins=[];S.diedTo=[];S.best=0;S.bestD={};save();SEL.slots.forEach((s,k)=>{if(!unlocked(s.role))s.role=['junior','frontend','qa','devops'][k]});showAch();break;
   case 'lv':pickLv(i);break;
   case 'ptab':SHA=i;showShop();break;
   case 'buy':buy(i);break;
@@ -220,8 +220,8 @@ ov.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||
 addEventListener('keydown',e=>{
  K[e.code]=1;
  if(run&&run.state==='play'&&/^(Arrow|Space)/.test(e.code))e.preventDefault();
- if(e.code==='KeyP'||e.code==='Escape'||e.code==='F8'){if(run&&run.state==='play')showPause();else if(run&&run.state==='pause')resume();e.preventDefault()}
- if(screen==='lvl'&&/^Digit[1-4]$/.test(e.code))pickLv(+e.code.slice(5)-1);
+ if(e.code==='KeyP'||e.code==='Escape'||e.code==='F8'){if(e.repeat);else if(run&&run.state==='play')showPause();else if(run&&run.state==='pause')resume();e.preventDefault()}
+ if(screen==='lvl'&&!e.repeat&&/^Digit[1-4]$/.test(e.code))pickLv(+e.code.slice(5)-1);
 });
 addEventListener('keyup',e=>{K[e.code]=0});
 addEventListener('blur',()=>{for(const k in K)K[k]=0});
@@ -241,7 +241,8 @@ function loop(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
  try{pads=navigator.getGamepads?[...navigator.getGamepads()]:[]}catch(_){pads=[]}
  pads.forEach((gp,i)=>{const st=!!(gp&&gp.buttons[9]&&gp.buttons[9].pressed);if(st&&!padStart[i]&&run){if(run.state==='play')showPause();else if(run.state==='pause')resume()}padStart[i]=st});
- if(run&&run.state==='play'){update(dt);if(run.winT>0){run.winT-=dt;if(run.winT<=0)win()}}
+ if(run&&run.state==='play'){update(dt);if(run.state==='play'&&run.winT>0){run.winT-=dt;if(run.winT<=0)win()}}
+ else if(shake>0)shake=Math.max(0,shake-dt*30);
  else if(!run)for(const e of demo){if(!e.x){e.x=GUT+60+R()*(W-GUT-120);e.y=60+R()*(H-120)}e.t+=dt;e.x+=Math.cos(e.a)*30*dt;e.y+=Math.sin(e.a)*30*dt;if(e.x<GUT+20||e.x>W-20)e.a=Math.PI-e.a;if(e.y<20||e.y>H-20)e.a=-e.a;e.x=clamp(e.x,GUT+20,W-20);e.y=clamp(e.y,20,H-20);if(R()<dt*.5)e.a+=(R()-.5)*1.5}
  draw();avcDraw();
  stT-=dt;if(stT<=0){stT=.25;const st=$('#status');

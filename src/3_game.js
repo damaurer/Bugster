@@ -83,7 +83,7 @@ function kill(e){
   if(e.type==='deadline'){run.ot=true;TG.length=0;toast('Deadline geschafft! Jetzt noch alle restlichen Bugs fixen.')}else for(let i=0;i<12;i++)DR.push({x:e.x+(R()-.5)*60,y:e.y+(R()-.5)*60,v:Math.ceil(e.v/12),mag:null,a:R()*TAU,t:R()*6})}
 }
 function hurtP(p,d,src,raw){
- if(p.down||p.inv>0||run.state!=='play')return;const s=p.s;
+ if(p.down||p.inv>0||run.state!=='play'||run.wonQ)return;const s=p.s;
  if(!raw&&R()<Math.min(60,s.dodge)/100){txt(p.x,p.y-30,'ausgewichen','#9aedfe',12);p.inv=.3;return}
  if(!raw){const a=s.armor;d*=a>=0?1-a/(a+12):1+(-a)/15}
  d=Math.max(1,Math.round(d));p.hp-=d;p.inv=raw?.15:.5;p.hurt=1;shake=Math.max(shake,5);p.hitT=.15;
@@ -114,7 +114,7 @@ function startWave(n){
  for(const a of[E,B,EB,DR,BL,TG,FX,MN,ZN,DEC])a.length=0;
  PL.forEach((p,i)=>{calc(p);p.down=0;p.hp=maxHp(p);p.inv=1;p.hurt=0;p.standT=p.s.standup;p.duckCd=[];
   const a=PL.length>1?i/PL.length*TAU:0,rr=PL.length>1?60:0;p.x=(W+GUT)/2+Math.cos(a)*rr;p.y=H/2+Math.sin(a)*rr;p.weapons.forEach((w,j)=>w.cd=.2+j*.13)});
- run.spawnT=.6;run.toasts=[];run.wt=0;run.ot=false;run.wonQ=false;
+ run.spawnT=.6;run.toasts=[];run.shU=run.newU.length;run.wt=0;run.ot=false;run.wonQ=false;
  for(const k in EN)if(EN[k].w===n)toast('Neuer Bug: '+EN[k].n+' – '+EN[k].d);
  const bx=(W+GUT)/2;
  if(n===10){TG.push({x:bx,y:120,t:2,max:2,type:'scope'});toast('Boss: Scope Creep – wird immer größer')}
@@ -287,7 +287,7 @@ function update(dt){
    if(dd<p.r+6){run.commits+=Math.round(d.v*(1+p.s.cmul/100));addXp(d.v,p);DR.splice(i,1);FX.push({k:'p',x:p.x,y:p.y-10,vx:0,vy:-40,col:'#5af78e',life:.3,max:.3,sz:3,add:1})}}}
  TR.maxC=Math.max(TR.maxC,run.commits);
  updFx(dt);
- if(run.ot&&!E.length&&!TG.length){if(run.wave===20){if(!run.wonQ){run.wonQ=true;run.winT=1.4}}else endWave()}
+ if(run.ot&&!E.length&&!TG.length){if(run.wave===20){if(!run.wonQ){run.wonQ=true;run.winT=1.4;EB.length=0}}else endWave()}
 }
 function ring(e,n,v){const o=R()*TAU;for(let i=0;i<n;i++){const a=o+i/n*TAU;EB.push({x:e.x,y:e.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:6,dmg:e.dmg*.7,src:e.n})}}
 function updFx(dt){
